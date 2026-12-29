@@ -1,0 +1,719 @@
+{
+  "startedAt": "2026-12-29T19:23:45.824Z",
+  "finishedAt": "2026-12-29T19:23:52.655Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "rounds": 20,
+  "machine": {
+    "os": "Windows_NT 10.0.26200",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+    "cpus": 8,
+    "memoryGb": 8,
+    "node": "v22.19.0"
+  },
+  "summary": {
+    "differentWrongRounds": "20/20",
+    "identicalWrongRounds": "20/20"
+  },
+  "results": [
+    {
+      "scenario": "different",
+      "round": 1,
+      "auctionId": 1,
+      "sent": 50,
+      "accepted": 13,
+      "rejected": 37,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1038,
+      "finalBidder": 40,
+      "savedBids": 13,
+      "problems": [
+        "final price 1038 but highest accepted bid was 1049",
+        "winner is 40 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1049 then 1046"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 2,
+      "auctionId": 2,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1036,
+      "finalBidder": 38,
+      "savedBids": 50,
+      "problems": [
+        "final price 1036 but highest accepted bid was 1049",
+        "winner is 38 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1044 then 1002"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 3,
+      "auctionId": 3,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1041,
+      "finalBidder": 43,
+      "savedBids": 50,
+      "problems": [
+        "final price 1041 but highest accepted bid was 1049",
+        "winner is 43 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1045 then 1038"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 4,
+      "auctionId": 4,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1030,
+      "finalBidder": 32,
+      "savedBids": 50,
+      "problems": [
+        "final price 1030 but highest accepted bid was 1049",
+        "winner is 32 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1018 then 1000"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 5,
+      "auctionId": 5,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1044,
+      "finalBidder": 46,
+      "savedBids": 50,
+      "problems": [
+        "final price 1044 but highest accepted bid was 1049",
+        "winner is 46 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1048 then 1029"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 6,
+      "auctionId": 6,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1004,
+      "finalBidder": 6,
+      "savedBids": 50,
+      "problems": [
+        "final price 1004 but highest accepted bid was 1049",
+        "winner is 6 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1048 then 1018"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 7,
+      "auctionId": 7,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1022,
+      "finalBidder": 24,
+      "savedBids": 50,
+      "problems": [
+        "final price 1022 but highest accepted bid was 1049",
+        "winner is 24 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1028 then 1013"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 8,
+      "auctionId": 8,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1044,
+      "finalBidder": 46,
+      "savedBids": 50,
+      "problems": [
+        "final price 1044 but highest accepted bid was 1049",
+        "winner is 46 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1049 then 1030"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 9,
+      "auctionId": 9,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1008,
+      "finalBidder": 10,
+      "savedBids": 50,
+      "problems": [
+        "final price 1008 but highest accepted bid was 1049",
+        "winner is 10 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1033 then 1003"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 10,
+      "auctionId": 10,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1027,
+      "finalBidder": 29,
+      "savedBids": 50,
+      "problems": [
+        "final price 1027 but highest accepted bid was 1049",
+        "winner is 29 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1045 then 1014"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 11,
+      "auctionId": 11,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1023,
+      "finalBidder": 25,
+      "savedBids": 50,
+      "problems": [
+        "final price 1023 but highest accepted bid was 1049",
+        "winner is 25 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1037 then 1030"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 12,
+      "auctionId": 12,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1047,
+      "finalBidder": 49,
+      "savedBids": 50,
+      "problems": [
+        "final price 1047 but highest accepted bid was 1049",
+        "winner is 49 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1026 then 1004"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 13,
+      "auctionId": 13,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1040,
+      "finalBidder": 42,
+      "savedBids": 50,
+      "problems": [
+        "final price 1040 but highest accepted bid was 1049",
+        "winner is 42 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1044 then 1009"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 14,
+      "auctionId": 14,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1008,
+      "finalBidder": 10,
+      "savedBids": 50,
+      "problems": [
+        "final price 1008 but highest accepted bid was 1049",
+        "winner is 10 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1043 then 1028"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 15,
+      "auctionId": 15,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1038,
+      "finalBidder": 40,
+      "savedBids": 50,
+      "problems": [
+        "final price 1038 but highest accepted bid was 1049",
+        "winner is 40 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1042 then 1037"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 16,
+      "auctionId": 16,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1012,
+      "finalBidder": 14,
+      "savedBids": 50,
+      "problems": [
+        "final price 1012 but highest accepted bid was 1049",
+        "winner is 14 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1008 then 1000"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 17,
+      "auctionId": 17,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1040,
+      "finalBidder": 42,
+      "savedBids": 50,
+      "problems": [
+        "final price 1040 but highest accepted bid was 1049",
+        "winner is 42 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1011 then 1002"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 18,
+      "auctionId": 18,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1016,
+      "finalBidder": 18,
+      "savedBids": 50,
+      "problems": [
+        "final price 1016 but highest accepted bid was 1049",
+        "winner is 18 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1046 then 1014"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 19,
+      "auctionId": 19,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1025,
+      "finalBidder": 27,
+      "savedBids": 50,
+      "problems": [
+        "final price 1025 but highest accepted bid was 1049",
+        "winner is 27 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1027 then 1018"
+      ]
+    },
+    {
+      "scenario": "different",
+      "round": 20,
+      "auctionId": 20,
+      "sent": 50,
+      "accepted": 50,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1049,
+      "finalPrice": 1029,
+      "finalBidder": 31,
+      "savedBids": 50,
+      "problems": [
+        "final price 1029 but highest accepted bid was 1049",
+        "winner is 31 but highest accepted bid was from 51",
+        "saved bids do not strictly rise: 1018 then 1016"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 1,
+      "auctionId": 21,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 17,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 2,
+      "auctionId": 22,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 8,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 3,
+      "auctionId": 23,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 6,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 4,
+      "auctionId": 24,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 15,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 5,
+      "auctionId": 25,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 8,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 6,
+      "auctionId": 26,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 9,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 7,
+      "auctionId": 27,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 19,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 8,
+      "auctionId": 28,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 6,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 9,
+      "auctionId": 29,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 5,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 10,
+      "auctionId": 30,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 7,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 11,
+      "auctionId": 31,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 13,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 12,
+      "auctionId": 32,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 9,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 13,
+      "auctionId": 33,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 4,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 14,
+      "auctionId": 34,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 14,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 15,
+      "auctionId": 35,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 21,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 16,
+      "auctionId": 36,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 14,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 17,
+      "auctionId": 37,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 4,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 18,
+      "auctionId": 38,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 21,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 19,
+      "auctionId": 39,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 8,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    },
+    {
+      "scenario": "identical",
+      "round": 20,
+      "auctionId": 40,
+      "sent": 20,
+      "accepted": 20,
+      "rejected": 0,
+      "failed": 0,
+      "highestAccepted": 1000,
+      "finalPrice": 1000,
+      "finalBidder": 13,
+      "savedBids": 20,
+      "problems": [
+        "20 identical bids accepted, expected 1",
+        "saved bids do not strictly rise: 1000 then 1000"
+      ]
+    }
+  ]
+}
