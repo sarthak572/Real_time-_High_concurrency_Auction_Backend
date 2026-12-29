@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 *.log
+
+# Personal learning plan, not part of the repo
+CLAUDE.md
+START-HERE.md
+phases/
+handoffs/
