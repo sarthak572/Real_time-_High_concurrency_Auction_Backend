@@ -1,0 +1,26 @@
+name: auction
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: auction
+      POSTGRES_PASSWORD: auction
+      POSTGRES_DB: auction
+    ports:
+      # 5432 on this machine is used by another project, so publish on 5433.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Runs only when the data volume is empty (first start).
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auction -d auction"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  pgdata:
