@@ -8,6 +8,9 @@ export const pool = new pg.Pool({
   connectionString: config.DATABASE_URL,
   max: config.PG_POOL_MAX,
   connectionTimeoutMillis: 5000, // wait at most 5 s for a free connection
+  // Sent to Postgres for every connection. Postgres cancels a query that waits longer.
+  lock_timeout: config.PG_LOCK_TIMEOUT_MS,
+  statement_timeout: config.PG_STATEMENT_TIMEOUT_MS,
 });
 
 // Without this, a dropped idle connection would crash the app.

@@ -8,7 +8,9 @@ const schema = z.object({
   LOG_LEVEL: z.string().default('info'),
   DATABASE_URL: z.string().startsWith('postgres'),
   PG_POOL_MAX: z.coerce.number().int().min(1).default(10),
-  BID_DELAY_MS: z.coerce.number().int().min(0).default(0), // break test only
+  // Max wait for a row lock / for one statement, in ms. 0 = wait forever (Postgres default).
+  PG_LOCK_TIMEOUT_MS: z.coerce.number().int().min(0).default(0),
+  PG_STATEMENT_TIMEOUT_MS: z.coerce.number().int().min(0).default(0),
 });
 
 const parsed = schema.safeParse(process.env);

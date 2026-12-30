@@ -1,7 +1,5 @@
-import { setTimeout as sleep } from 'node:timers/promises';
 import Fastify, { type FastifyError } from 'fastify';
 import { z, ZodError } from 'zod';
-import { config } from './config.ts';
 import { pool } from './db.ts';
 import { AppError } from './errors.ts';
 import { logger } from './logger.ts';
@@ -20,6 +18,12 @@ app.setErrorHandler((err: FastifyError, req, reply) => {
   if (err.statusCode && err.statusCode < 500) {
     // Fastify's own errors, e.g. malformed JSON.
     return reply.status(err.statusCode).send({ error: 'BAD_REQUEST', message: err.message });
+  }
+  // Waited too long: for a row lock (55P03), for a statement (57014), or for a free
+  // pool connection. Answer quickly with 503 instead of hanging.
+  if (err.code === '55P03' || err.code === '57014' || err.message.includes('timeout exceeded when trying to connect')) {
+    req.log.warn({ event: 'db.timeout', code: err.code });
+    return reply.status(503).send({ error: 'DB_BUSY', message: 'Database is busy, try again' });
   }
   req.log.error({ event: 'request.failed', err });
   return reply.status(500).send({ error: 'INTERNAL', message: 'Internal server error' });
@@ -45,6 +49,7 @@ function toAuction(row: any) {
     currentPrice: Number(row.current_price),
     highestBidder: row.highest_bidder === null ? null : Number(row.highest_bidder),
     status: row.status,
+    bidCount: row.bid_count, // INT, so pg already gives a number
     endsAt: row.ends_at,
     createdAt: row.created_at,
   };
@@ -111,56 +116,66 @@ app.get('/auctions/:id', async (req) => {
 });
 
 // ---------- Bids ----------
-// PHASE 1: deliberately unsafe. No transaction and no lock: read, check, then
-// write in two separate statements. Two bids at the same time can both read the
-// same price and both "win". scripts/race.ts proves it; phase 2 fixes it.
+// PHASE 2, version B: one SQL statement. The UPDATE changes the auction only if
+// every rule holds, and the INSERT saves the bid only if the UPDATE matched a row.
+// One statement is atomic on its own: both happen, or neither does.
 
 app.post('/auctions/:id/bids', async (req, reply) => {
   const { id: auctionId } = idParam.parse(req.params);
   const { bidderId, amount } = z.object({ bidderId: id, amount: paise }).parse(req.body);
 
-  // 1. Read
-  const { rows } = await pool.query('SELECT * FROM auctions WHERE id = $1', [auctionId]);
-  const auction = rows[0];
-  if (!auction) {
-    throw new AppError(404, 'AUCTION_NOT_FOUND', `Auction ${auctionId} does not exist`);
-  }
-  const bidder = await pool.query('SELECT 1 FROM users WHERE id = $1', [bidderId]);
-  if (bidder.rowCount === 0) {
-    throw new AppError(404, 'BIDDER_NOT_FOUND', `User ${bidderId} does not exist`);
+  let result;
+  try {
+    result = await pool.query(
+      `WITH updated AS (
+         UPDATE auctions
+         SET current_price = $2, highest_bidder = $3, bid_count = bid_count + 1
+         WHERE id = $1
+           AND status = 'active'
+           AND ends_at > now()
+           AND seller_id <> $3
+           AND $2 >= CASE WHEN highest_bidder IS NULL THEN starting_price  -- first bid
+                          ELSE current_price + 1                           -- later bids
+                     END
+         RETURNING id, bid_count
+       )
+       INSERT INTO bids (auction_id, bidder_id, amount, seq)
+       SELECT id, $3, $2, bid_count FROM updated
+       RETURNING id, seq`,
+      [auctionId, amount, bidderId],
+    );
+  } catch (err: any) {
+    // The foreign key on bidder_id rejects a user that does not exist.
+    if (err.code === '23503') {
+      throw new AppError(404, 'BIDDER_NOT_FOUND', `User ${bidderId} does not exist`);
+    }
+    throw err;
   }
 
-  // 2. Check the rules
-  if (auction.status !== 'active' || auction.ends_at <= new Date()) {
-    throw new AppError(409, 'AUCTION_CLOSED', 'This auction is not accepting bids');
-  }
-  if (Number(auction.seller_id) === bidderId) {
-    throw new AppError(403, 'OWN_AUCTION', 'You cannot bid on your own auction');
-  }
-  const minimum = auction.highest_bidder === null
-    ? Number(auction.starting_price)      // first bid
-    : Number(auction.current_price) + 1;  // later bids
-  if (amount < minimum) {
+  if (result.rowCount === 0) {
+    // Nothing was updated, so a rule failed. Read the auction to find out which one.
+    const { rows } = await pool.query(
+      `SELECT status, ends_at > now() AS open, seller_id, starting_price, current_price, highest_bidder
+       FROM auctions WHERE id = $1`,
+      [auctionId],
+    );
+    const auction = rows[0];
+    if (!auction) {
+      throw new AppError(404, 'AUCTION_NOT_FOUND', `Auction ${auctionId} does not exist`);
+    }
+    if (auction.status !== 'active' || !auction.open) {
+      throw new AppError(409, 'AUCTION_CLOSED', 'This auction is not accepting bids');
+    }
+    if (Number(auction.seller_id) === bidderId) {
+      throw new AppError(403, 'OWN_AUCTION', 'You cannot bid on your own auction');
+    }
+    const minimum = auction.highest_bidder === null
+      ? Number(auction.starting_price)
+      : Number(auction.current_price) + 1;
     throw new AppError(409, 'BID_TOO_LOW', `Bid must be at least ${minimum}`);
   }
 
-  // 3. Update the price
-  await pool.query('UPDATE auctions SET current_price = $2, highest_bidder = $3 WHERE id = $1', [
-    auctionId,
-    amount,
-    bidderId,
-  ]);
-
-  // Break test: kill the app during this pause -> price changed, but no bid saved.
-  if (config.BID_DELAY_MS > 0) await sleep(config.BID_DELAY_MS);
-
-  // 4. Save the bid
-  const bid = await pool.query('INSERT INTO bids (auction_id, bidder_id, amount) VALUES ($1, $2, $3) RETURNING id', [
-    auctionId,
-    bidderId,
-    amount,
-  ]);
-
-  req.log.info({ event: 'bid.accepted', auctionId, bidderId, amount });
-  return reply.status(201).send({ id: Number(bid.rows[0].id), auctionId, bidderId, amount });
+  const bid = result.rows[0];
+  req.log.info({ event: 'bid.accepted', auctionId, bidderId, amount, seq: bid.seq });
+  return reply.status(201).send({ id: Number(bid.id), auctionId, bidderId, amount, seq: bid.seq });
 });
