@@ -1,0 +1,322 @@
+[
+  {
+    "test": "different",
+    "round": 1,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 2,
+    "ok": true,
+    "accepted": 3,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 3,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 4,
+    "ok": true,
+    "accepted": 6,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 5,
+    "ok": true,
+    "accepted": 3,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 6,
+    "ok": true,
+    "accepted": 4,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 7,
+    "ok": true,
+    "accepted": 6,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 8,
+    "ok": true,
+    "accepted": 8,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 9,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 10,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 11,
+    "ok": true,
+    "accepted": 4,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 12,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 13,
+    "ok": true,
+    "accepted": 3,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 14,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 15,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 16,
+    "ok": true,
+    "accepted": 3,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 17,
+    "ok": true,
+    "accepted": 7,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 18,
+    "ok": true,
+    "accepted": 9,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 19,
+    "ok": true,
+    "accepted": 5,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "different",
+    "round": 20,
+    "ok": true,
+    "accepted": 7,
+    "highestAccepted": 1049,
+    "finalPrice": 1049
+  },
+  {
+    "test": "identical",
+    "round": 1,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 2,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 3,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 4,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 5,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 6,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 7,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 8,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 9,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 10,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 11,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 12,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 13,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 14,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 15,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 16,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 17,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 18,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 19,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  },
+  {
+    "test": "identical",
+    "round": 20,
+    "ok": true,
+    "accepted": 1,
+    "highestAccepted": 1000,
+    "finalPrice": 1000
+  }
+]
