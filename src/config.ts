@@ -11,6 +11,14 @@ const schema = z.object({
   // Max wait for a row lock / for one statement, in ms. 0 = wait forever (Postgres default).
   PG_LOCK_TIMEOUT_MS: z.coerce.number().int().min(0).default(0),
   PG_STATEMENT_TIMEOUT_MS: z.coerce.number().int().min(0).default(0),
+
+  // Phase 6: who decides bids. single = one Postgres statement, redis = Lua script in Redis.
+  BID_IMPL: z.enum(['single', 'redis']).default('single'),
+  REDIS_STATE_URL: z.string().startsWith('redis').default('redis://127.0.0.1:6380'),
+  // Flusher: how many bids it saves to Postgres in one go.
+  FLUSH_BATCH: z.coerce.number().int().min(1).max(5000).default(500),
+  // If more bids than this are waiting in the stream, new bids get 503.
+  BACKLOG_MAX: z.coerce.number().int().min(1).default(100000),
 });
 
 const parsed = schema.safeParse(process.env);

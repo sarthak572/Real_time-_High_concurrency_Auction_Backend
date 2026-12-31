@@ -13,10 +13,12 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "migrate": "node --env-file-if-exists=.env src/migrate.ts",
-    "race": "node --env-file-if-exists=.env scripts/race.ts"
+    "race": "node --env-file-if-exists=.env scripts/race.ts",
+    "flusher": "node --env-file-if-exists=.env src/flusher.ts"
   },
   "dependencies": {
     "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "zod": "^4.6.7"
