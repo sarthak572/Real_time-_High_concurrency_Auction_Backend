@@ -1,8 +1,10 @@
 import Fastify, { type FastifyError } from 'fastify';
 import { z, ZodError } from 'zod';
+import { config } from './config.ts';
 import { pool } from './db.ts';
 import { AppError } from './errors.ts';
 import { logger } from './logger.ts';
+import { redis } from './redis.ts';
 
 export const app = Fastify({ loggerInstance: logger });
 
@@ -112,7 +114,24 @@ app.get('/auctions/:id', async (req) => {
   if (rows.length === 0) {
     throw new AppError(404, 'AUCTION_NOT_FOUND', `Auction ${id} does not exist`);
   }
-  return toAuction(rows[0]);
+  const auction = toAuction(rows[0]);
+
+  // Phase 6: Postgres gets bids a moment after Redis accepts them, so take the live
+  // price from Redis. If Redis is down, show the Postgres copy: a slightly old price
+  // is fine for a read (fail open). Bids never do this.
+  if (config.BID_IMPL === 'redis') {
+    try {
+      const [price, bidder, seq] = await redis.hmget(`auction:${id}`, 'price', 'bidder', 'seq');
+      if (price !== null) {
+        auction.currentPrice = Number(price);
+        auction.highestBidder = bidder ? Number(bidder) : null;
+        auction.bidCount = Number(seq);
+      }
+    } catch (err: any) {
+      req.log.warn({ event: 'redis.read_failed', err: err.message });
+    }
+  }
+  return auction;
 });
 
 // ---------- Bids ----------
@@ -123,6 +142,14 @@ app.get('/auctions/:id', async (req) => {
 app.post('/auctions/:id/bids', async (req, reply) => {
   const { id: auctionId } = idParam.parse(req.params);
   const { bidderId, amount } = z.object({ bidderId: id, amount: paise }).parse(req.body);
+
+  if (config.BID_IMPL === 'redis') {
+    const seq = await redisBid(auctionId, bidderId, amount);
+    req.log.info({ event: 'bid.accepted', auctionId, bidderId, amount, seq });
+    // No bid id yet: Postgres gives it one when the flusher saves the bid.
+    // (auctionId, seq) already names the bid uniquely.
+    return reply.status(201).send({ auctionId, bidderId, amount, seq });
+  }
 
   let result;
   try {
@@ -179,3 +206,80 @@ app.post('/auctions/:id/bids', async (req, reply) => {
   req.log.info({ event: 'bid.accepted', auctionId, bidderId, amount, seq: bid.seq });
   return reply.status(201).send({ id: Number(bid.id), auctionId, bidderId, amount, seq: bid.seq });
 });
+
+// ---------- Bids, PHASE 6: BID_IMPL=redis ----------
+// The Lua script in src/bid.lua decides the bid and queues it in the "bids" stream.
+// The flusher (src/flusher.ts) saves the stream to Postgres later, in batches.
+
+// Users are never deleted, so once we have seen a user we can remember them.
+// Checking here matters: a bid from an unknown user would be accepted by Redis,
+// then rejected by the foreign key when the flusher saves it.
+const knownUsers = new Set<number>();
+
+async function checkBidderExists(bidderId: number) {
+  if (knownUsers.has(bidderId)) return;
+  const { rowCount } = await pool.query('SELECT 1 FROM users WHERE id = $1', [bidderId]);
+  if (rowCount === 0) {
+    throw new AppError(404, 'BIDDER_NOT_FOUND', `User ${bidderId} does not exist`);
+  }
+  knownUsers.add(bidderId);
+}
+
+// Any Redis error means we cannot decide bids right now: answer 503.
+// Never fall back to Postgres: two places deciding bids at once could pick two winners.
+function redisDown(err: any): never {
+  logger.error({ event: 'redis.bid_failed', err: err.message });
+  throw new AppError(503, 'BIDS_UNAVAILABLE', 'Bidding is unavailable, try again');
+}
+
+// Copy the auction from Postgres into Redis. load.lua does nothing if it is already there.
+async function loadAuction(auctionId: number) {
+  const { rows } = await pool.query(
+    `SELECT status, seller_id, starting_price, current_price, highest_bidder, bid_count,
+            (extract(epoch FROM ends_at) * 1000)::bigint AS ends_ms
+     FROM auctions WHERE id = $1`,
+    [auctionId],
+  );
+  const a = rows[0];
+  if (!a) {
+    throw new AppError(404, 'AUCTION_NOT_FOUND', `Auction ${auctionId} does not exist`);
+  }
+  // pg gives BIGINT as strings, which is exactly what Redis wants.
+  await redis
+    .loadAuction(`auction:${auctionId}`, a.status, a.seller_id, a.starting_price, a.current_price,
+      a.highest_bidder ?? '', String(a.bid_count), a.ends_ms)
+    .catch(redisDown);
+}
+
+// Returns the bid's seq if accepted, otherwise throws the matching error.
+async function redisBid(auctionId: number, bidderId: number, amount: number): Promise<number> {
+  await checkBidderExists(bidderId);
+
+  const callScript = () =>
+    redis
+      .bid(`auction:${auctionId}`, 'bids', String(auctionId), String(bidderId), String(amount),
+        String(config.BACKLOG_MAX))
+      .catch(redisDown);
+
+  let [code, value] = await callScript();
+  if (code === 'NOT_LOADED') {
+    await loadAuction(auctionId);
+    [code, value] = await callScript();
+  }
+
+  switch (code) {
+    case 'OK':
+      return Number(value);
+    case 'TOO_LOW':
+      throw new AppError(409, 'BID_TOO_LOW', `Bid must be at least ${value}`);
+    case 'CLOSED':
+      throw new AppError(409, 'AUCTION_CLOSED', 'This auction is not accepting bids');
+    case 'OWN_AUCTION':
+      throw new AppError(403, 'OWN_AUCTION', 'You cannot bid on your own auction');
+    case 'BACKLOG_FULL':
+      throw new AppError(503, 'BACKLOG_FULL', 'Too many bids waiting to be saved, try again');
+    default:
+      // NOT_LOADED twice should never happen. Treat anything unexpected as an error.
+      throw new Error(`Unexpected bid script result: ${code}`);
+  }
+}

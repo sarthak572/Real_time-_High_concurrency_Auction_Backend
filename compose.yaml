@@ -22,5 +22,34 @@ services:
     mem_limit: 512m
     restart: unless-stopped
 
+  # Phase 6: Redis that decides bids. It holds data we must not lose, so:
+  # appendonly = write every command to a log on disk (survives a restart),
+  # noeviction = refuse writes when full instead of deleting keys.
+  redis-state:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec # write to disk once a second: a power cut can lose about 1 s
+      - --maxmemory
+      - 200mb
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      # 6379 is left free for the cache Redis in phase 4.
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redisstate:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    mem_limit: 256m
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  redisstate:
